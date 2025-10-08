@@ -57,3 +57,6 @@ for (\$i = 0; \$i < 50; \$i++) {
 
 ## terminus commands
 `terminus drush <site>.<env> -- php:eval "echo file_get_contents('sites/default/settings.php');"`
+
+## clone site
+`terminus site:clone cambridge-training1-cwp.dev cambridge-training03-cwp.dev`
