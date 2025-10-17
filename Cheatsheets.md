@@ -33,27 +33,22 @@ for (\$i = 0; \$i < 50; \$i++) {
 
 
 ## events generator
-
-`ddev drush eval "`
-`use Drupal\Core\Datetime\DrupalDateTime;`
-
-`for ($i = 0; $i < 50; $i++) {`
-  `// Generate a random future date between 1 and 365 days from now`
-  `$days_ahead = rand(1, 365);`
-  `$future_date = new DrupalDateTime("+" . $days_ahead . " days");`
-
-  `$node = \Drupal\node\Entity\Node::create([`
-    `"type" => "event",`
-    `"title" => "Test Event " . ($i + 1),`
-    `"status" => 1,`
-    `"uid" => 1,`
-    `"moderation_state" => "published",`
-    `"field_event_date2" => $future_date->format("Y-m-d\TH:i:s"),`
-  `]);`
-
-  `$node->save();`
-  `echo "Created: Test Event " . ($i + 1) . " with date: " . $future_date->format("Y-m-d H:i:s") . "\n";`
-`}"`
+`ddev drush eval 'use Drupal\Core\Datetime\DrupalDateTime;
+for ($i = 0; $i < 50; $i++) {
+  // Generate a random future date between 1 and 365 days from now
+  $days_ahead = rand(1, 365);
+  $future_date = new DrupalDateTime("+" . $days_ahead . " days");
+  $node = \Drupal\node\Entity\Node::create([
+    "type" => "event",
+    "title" => "Test Event " . ($i + 1),
+    "status" => 1,
+    "uid" => 1,
+    "moderation_state" => "published",
+    "field_event_date2" => $future_date->format("Y-m-d\TH:i:s"),
+  ]);
+  $node->save();
+  echo "Created: Test Event " . ($i + 1) . " with date: " . $future_date->format("Y-m-d H:i:s") . "\n";
+}'`
 
 
 ## terminus commands
