@@ -29,5 +29,5 @@ Proves whether the loop did anything at all.
 
 Two variants worth remembering:
 
-console.log(JSON.stringify(x)) — shows whitespace and quotes, essential for strings
-console.dir(x, { depth: null }) — full nested objects, no truncation
+`console.log(JSON.stringify(x))` — shows whitespace and quotes, essential for strings
+`console.dir(x, { depth: null })` — full nested objects, no truncation
